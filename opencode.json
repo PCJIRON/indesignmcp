@@ -5,7 +5,7 @@
       "indesignmcp": {
         "type": "local",
         "command": [
-          "C:\\path\\to\\designcraft-cli.exe",
+          "C:\\path\\to\\indesignmcp\\designcraft\\target\\release\\designcraft-cli.exe",
           "mcp",
           "--automation-read-root",
           "C:\\Users\\you\\Documents",

@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "indesignmcp": {
-      "command": "C:\\path\\to\\designcraft-cli.exe",
+      "command": "C:\\path\\to\\indesignmcp\\designcraft\\target\\release\\designcraft-cli.exe",
       "args": [
         "mcp",
         "--automation-read-root",

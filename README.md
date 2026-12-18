@@ -14,6 +14,36 @@ snippets, an installer script, and the workflow reference.
 > format is Adobe-proprietary; documents here save as `.designcraft` (native) or
 > `.idml` (the official interchange format that InDesign opens directly).
 
+## 🚀 Quick install (everything is included)
+
+The **full headless engine source is bundled** in [`designcraft/`](designcraft/) —
+one script builds it and registers the MCP server for you:
+
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/PCJIRON/indesignmcp
+cd indesignmcp
+.\install.ps1
+```
+
+```bash
+# macOS / Linux
+git clone https://github.com/PCJIRON/indesignmcp
+cd indesignmcp
+./install.sh
+```
+
+What it does:
+
+1. checks for the Rust toolchain ([rustup.rs](https://rustup.rs) if missing)
+2. `cargo build --release -p designcraft-cli` → the headless engine binary
+   (first build takes 10–30 min; later builds are incremental)
+3. registers the MCP server in your OpenCode config automatically
+   (or prints the exact snippet for Claude Code / other clients)
+
+Options: `.\install.ps1 -SkipBuild` (reuse a build), `-SkipConfig` (build only),
+`-Root <dir>` (sandbox folder the agent may read/write).
+
 ## What you get
 
 One MCP server exposing ~21 high-level tools plus every engine command:
@@ -39,17 +69,11 @@ Every underlying engine option stays reachable through `list_commands` →
 
 ## Requirements
 
-- `designcraft-cli` — build it from the upstream repo:
-
-  ```powershell
-  git clone https://github.com/storytold/designcraft
-  cd designcraft
-  cargo build --release -p designcraft-cli
-  ```
-
-  (or use a nightly/release binary from the upstream project)
-
+- **Rust toolchain** ([rustup.rs](https://rustup.rs)) — to build the bundled engine
+  (skip with `-SkipBuild` if you already have a `designcraft-cli` binary)
 - An MCP client: [OpenCode](https://opencode.ai), Claude Code, …
+- The engine itself is **bundled** in this repo at [`designcraft/`](designcraft/)
+  (upstream: [storytold/designcraft](https://github.com/storytold/designcraft))
 
 ## Install
 
@@ -100,14 +124,23 @@ and styled tool-call by tool-call, with `render_page` used for visual checks.
 ```
 indesignmcp/
 ├── README.md              ← you are here
+├── install.ps1            ← one-command setup (Windows): build + MCP config
+├── install.sh             ← one-command setup (macOS/Linux): build + config help
 ├── opencode.json          ← OpenCode MCP server entry (copy into your config)
 ├── claude.mcp.json        ← Claude Code MCP server entry (copy into .mcp.json)
 ├── scripts/
 │   └── install-opencode.ps1   ← merges the entry into your OpenCode config
-└── LICENSE                ← MIT
+├── designcraft/           ← full headless engine source (builds designcraft-cli)
+│   ├── LICENSE-MIT        ← engine: dual MIT / Apache-2.0
+│   ├── LICENSE-APACHE
+│   └── …crates, assets, docs
+└── LICENSE                ← this repo's setup files: MIT
 ```
 
 ## License
 
-MIT — see [LICENSE](LICENSE). The MCP server itself comes from DesignCraft;
-check its own licence before redistributing binaries.
+- **This repo's setup files** (README, configs, scripts): MIT — see [LICENSE](LICENSE).
+- **Bundled engine source** (`designcraft/`): dual **MIT / Apache-2.0**,
+  © the DesignCraft contributors (storytold/designcraft) — see
+  `designcraft/LICENSE-MIT` and `designcraft/LICENSE-APACHE`. Redistributed
+  unmodified; keep both licence files when you redistribute.
