@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "indesignmcp": {
+      "command": "C:\\path\\to\\designcraft-cli.exe",
+      "args": [
+        "mcp",
+        "--automation-read-root",
+        "C:\\Users\\you\\Documents",
+        "--automation-write-root",
+        "C:\\Users\\you\\Documents"
+      ],
+      "cwd": "C:\\path\\to\\designcraft"
+    }
+  }
+}

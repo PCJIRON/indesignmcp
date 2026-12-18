@@ -1,0 +1,11 @@
+# OS
+Thumbs.db
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Never commit secrets
+*.pem
+.env

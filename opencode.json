@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "indesignmcp": {
+        "type": "local",
+        "command": [
+          "C:\\path\\to\\designcraft-cli.exe",
+          "mcp",
+          "--automation-read-root",
+          "C:\\Users\\you\\Documents",
+          "--automation-write-root",
+          "C:\\Users\\you\\Documents"
+        ],
+        "cwd": "C:\\path\\to\\designcraft",
+        "enabled": true
+      }
+    }
+  }
+}
